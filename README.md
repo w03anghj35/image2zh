@@ -1,6 +1,6 @@
 # image2zh
 
-Codex skill for GPT Image 2 compatible image generation and image editing.
+Codex skill and opencode helper for GPT Image 2 compatible image generation and image editing.
 
 This repository is intentionally small: it contains one installable Codex skill plus helper scripts that call OpenAI-compatible image endpoints directly.
 
@@ -13,6 +13,14 @@ https://github.com/w03anghj35/image2zh
 ```
 
 After installation, ask Codex to use `image2zh` or `gpt-image-2` for image generation/editing.
+
+For opencode desktop, install the command once:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.codex\skills\image2zh\scripts\install-opencode-image.ps1"
+```
+
+Then restart opencode desktop and ask it to run `opencode-image`.
 
 ## Requirements
 
@@ -45,10 +53,23 @@ setx CODEX_GPT_IMAGE_API_KEY "your-api-key"
 
 You can also use `OPENAI_API_KEY` when your endpoint accepts it.
 
+For opencode desktop, these names are also supported:
+
+```powershell
+setx OPENCODE_IMAGE_BASE_URL "https://your-endpoint.example/v1"
+setx OPENCODE_IMAGE_API_KEY "your-api-key"
+```
+
 ## Generate an Image
 
 ```powershell
 .\scripts\gpt-image-2.cmd -Prompt "A clean product photo of a white ceramic mug, soft studio light" -Size 1024x1024
+```
+
+From opencode desktop after running the installer:
+
+```powershell
+opencode-image "A clean product photo of a white ceramic mug, soft studio light" "D:\Pictures\mug.png"
 ```
 
 ## Edit an Image
@@ -81,3 +102,5 @@ Do not configure `gpt-image-2` as the main Codex text model. This skill calls:
 - `/v1/images/edits`
 
 That is why it works with image models that are not valid text response models.
+
+For opencode, keep a text/code model as the main `model` and use `opencode-image` only for image generation.
